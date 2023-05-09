@@ -1,4 +1,6 @@
 ## Go to main page of the [Hoyolab](https://www.hoyolab.com/home) or for Mainland China [Miyoushe](https://www.miyoushe.com/)
+# _Make sure you logged in into your account_
+
 ### `Right click` > `Inspect`
 ![image](https://github.com/zvyap/Hoyoverse-API/assets/52874570/d59b5516-f2b6-448d-989e-1686f9232076)
 ---
