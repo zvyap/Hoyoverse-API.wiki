@@ -12,6 +12,8 @@
 ![image](https://github.com/zvyap/Hoyoverse-API/assets/52874570/1dc8cccf-8649-4801-92f9-664a6d1f3d1b)
 ---
 ### Search for `ltuid` and `ltoken`, ***copy the value down***
+#### ***Note:*** If `ltuid` & `ltoken` is not exist, use `ltuid_v2` & `ltoken_v2` instead, just copy all value in the cookie without any change
+#### ***Note for developer:*** Use `HoyoToken#of` instead of manually create the HoyoToken object. If do, please make sure you are using the right object `HoyoToken / HoyoTokenV2`
 ![image](https://github.com/zvyap/Hoyoverse-API/assets/52874570/89251b0c-e1c0-4ba8-a05b-831aee5e9b99)
 ![image](https://github.com/zvyap/Hoyoverse-API/assets/52874570/d79ae95a-daf5-4475-b4ce-0cdea0f59ff1)
 ---
