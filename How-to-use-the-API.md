@@ -2,9 +2,11 @@
 > Most of the request make by this libray is *synchronize*. May apply async method in the future. <br>
 > If anything break (api call error / bug), feel free to open a [Issue](https://github.com/zvyap/Hoyoverse-API/issues).
 >
-> **HoyoverseHttpRequestException** is thrown on the line that call request to Hoyoverse official API <br>
-> Example below just show some example usage of the API, more usage feel free to refer to *source code* or *auto completion of the IDE* <br>
-> Exspecially those `response object` after calling the API
+> **HoyoverseHttpRequestException** is thrown on the line that call request to Hoyoverse official API. <br>
+> Example below just show some example usage of the API, more usage feel free to refer to *source code* or *auto completion of the IDE*. <br>
+> Exspecially those `response object` after calling the API.
+>
+> Beware of each `Game` may provide different response after calling the API, feel free to open a [Issue](https://github.com/zvyap/Hoyoverse-API/issues) if you found something wrong.
 
 # The basic usage of the API library
 
@@ -14,7 +16,9 @@ public class HoyoAPIExample {
         //private static final HoyoverseAPI api = new HoyoverseAPI(APIEnvironment.OVERSEA, APILocale.ZH_CN); //Custom language
 
         public static void main(String[] args) {
-            HoyoToken token = HoyoToken.of("your_ltuid", "your_ltoken");
+            HoyoToken token = HoyoToken.of("your_ltuid", "your_ltoken"); //HoyoToken#of which support V1 & V2 token, RECOMMANDED
+
+
 
             //Get basic account info with sensitive data being blurred
             System.out.println(api.getAccountInfo(token));
@@ -31,12 +35,19 @@ public class HoyoAPIExample {
         }
     }
 ```
+---
+---
+---
+## Assume example below start with these variable
+```java
+HoyoverseAPI api = new HoyoverseAPI(APIEnvironment.OVERSEA, APILocale.EN_US);
+DailyCheckInFeature feature = new DailyCheckInFeature(api); //Create feature instance
+HoyoToken token = HoyoToken.of("your_ltuid", "your_ltoken");
+```
 
 # Features
 ## Daily Check In Feature
 ```java
-DailyCheckInFeature feature = new DailyCheckInFeature(api); //Create feature instance
-
 //Get all reward
 HoyoDailyCheckInRewardResponse response = feature.getAllReward(GameType.GENSHIN_IMPACT);
 List<AwardsItem> rewards = response.getData().getAwards(); //Reward of this month, index 0 mean Day 1.
@@ -48,10 +59,19 @@ int count = itemDayOne.getCount(); //Amount of the reward/item
 //BEWARE OF REPEATED VARIABLE SINCE THIS IS JUST A EXAMPLE
 
 //Get 'TODAY & CURRENT STATUS' info for daily check in
-HoyoDailyCheckInInfoResponse response = feature.getDailyInfo(GameType.GENSHIN_IMPACT);
-response.getData()
-response.getData()
+HoyoDailyCheckInInfoResponse response = feature.getDailyInfo(GameType.GENSHIN_IMPACT, token);
+//Return date today with YYYY-MM-DD, 2024-03-04 
+response.getData().getToday();
+response.getData().isMonthLastDay(); //Is this check in last day of the month
+response.getData().getShortSignDay(); //Get today checked in "DAY"
+response.getData().getSignCntMissed(); //Get days missed
+response.getData().isSign(); //Is today checked in?
+response.getData().getTotalSignDay(); //Total "DAY" checked in
+response.getData().getRegion(); //Region id given by the API
+ServerRegion region = ServerRegion.getRegionFromId(GameType.HONKAI_IMPACT_3RD, response.getData().getRegion()); //To library ServerRegion enum, report to me if the getRegionFromId() return null in this case.
 
+HoyoDailyCheckInInfoResponse response = feature.signDaily(GameType.GENSHIN_IMPACT, token); //Check in your daily check in
+response.isCaptcha(); //If true mean you got captcha, sign in manually for few day and it will become normal
 
 ```
 
