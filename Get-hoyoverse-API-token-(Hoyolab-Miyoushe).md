@@ -20,8 +20,7 @@
 ```js
 (()=>{if(document.cookie.includes('ltoken')&&document.cookie.includes('ltuid')){const e=document.createElement('input');try{e.value=`${t('ltuid')},${t('ltoken')}`}catch(o){console.warn('readCookie is still undefined');const t=e=>{const o=`; ${document.cookie}`.split(`; ${e}=`);if(2===o.length)return o.pop().split(';').shift()};e.value=`${t('ltuid')},${t('ltoken')}`}document.body.appendChild(e),e.select(),navigator.clipboard.writeText(e.value),prompt('Success! Token is copied to clipboard. You may manually copy the token below:\n',e.value)}else alert('Token has expired. Please signin again.')})();
 ```
-Credit:
-https://gist.github.com/blueaxis/77847e63522fc747450ef718b68719ee
+> Credit: https://gist.github.com/blueaxis/77847e63522fc747450ef718b68719ee
 ---
 ![image](https://github.com/zvyap/Hoyoverse-API/assets/52874570/ff093bed-2da4-4e41-8ae2-b9f5a96d4066)
 ---
